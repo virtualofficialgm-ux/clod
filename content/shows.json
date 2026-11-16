@@ -20,7 +20,7 @@
           "venue": "Театр в Хамовниках",
           "date": "2026-12-14T20:00",
           "ticket_url": "https://teatrnv.timepad.ru/event/4288824/",
-          "sold_out": false
+          "sold_out": true
         }
       ],
       "creators": [
