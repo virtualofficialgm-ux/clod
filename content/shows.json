@@ -103,10 +103,11 @@
       "genre": "Комедия",
       "dates": [
         {
-          "venue": "Театр в Хамовниках",
+          "venue": "Театральный центр на Плющихе",
           "sold_out": false,
           "date": "2026-12-21T20:00",
-          "category": "СПЕЦПРОЕКТ "
+          "category": "СПЕЦПРОЕКТ ",
+          "ticket_url": "https://teatrnv.timepad.ru/event/4342410/"
         }
       ],
       "creators": [
