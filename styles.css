@@ -3,6 +3,7 @@
   --bg: #ffffff;
   --fg: #1c1c1c;
   --logo: #363636;
+  --holiday-red: #c31e34;
   --muted: #8a8a8a;
   --line: #e4e4e4;
   --display: "Fira Sans Extra Condensed", "Arial Narrow", sans-serif;
@@ -151,6 +152,178 @@ body.is-loaded .hero__title .tri-mask { stroke-dashoffset: 0; }
   animation: scrollLine 2.2s var(--ease) infinite;
 }
 @keyframes scrollLine { 0% { top: -100%; } 60%, 100% { top: 100%; } }
+
+/* ——— Новогоднее оформление ——— */
+.holiday-garland { display: none; }
+
+body.is-new-year {
+  --garland-width: clamp(21px, 8vw, 148px);
+  --pad: max(clamp(20px, 6vw, 120px), calc(var(--garland-width) + 10px));
+  position: relative;
+}
+.is-new-year .holiday-garland {
+  display: block;
+  position: absolute; inset: 0; z-index: 5;
+  pointer-events: none;
+}
+.holiday-garland::before, .holiday-garland::after {
+  content: "";
+  position: absolute; inset-block: 0;
+  width: var(--garland-width);
+  background: url("assets/spruce-garland.webp") left top / 100% auto repeat-y;
+}
+.holiday-garland::before { left: 0; }
+.holiday-garland::after {
+  right: 0;
+  background-position: left center;
+  transform: scaleX(-1);
+}
+
+.is-new-year .cursor {
+  width: 18px; height: 18px;
+  margin: 5px 0 0 8px;
+  mix-blend-mode: normal;
+  background: radial-gradient(circle at 32% 28%, #ffe5e5 0, #ec6776 9%, #c31e34 31%, #8d1428 72%, #4e101c 100%);
+  box-shadow: 0 2px 5px #480e2533;
+}
+.is-new-year .cursor::before, .is-new-year .cursor::after {
+  content: "";
+  position: absolute; left: 50%;
+  transform: translateX(-50%);
+}
+.is-new-year .cursor::before {
+  top: -3px; width: 7px; height: 4px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #988779, #f5eadb 48%, #a39283);
+}
+.is-new-year .cursor::after {
+  top: -7px; width: 5px; height: 5px;
+  border: 1px solid #8b796d; border-radius: 50%;
+}
+.is-new-year .cursor.is-hover { width: 22px; height: 22px; }
+
+.hero__greeting {
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(16px, 2.5vh, 28px);
+  color: var(--logo);
+  font-size: 12px; font-weight: 400; letter-spacing: .18em; text-transform: uppercase;
+}
+.hero__greeting::before {
+  content: "";
+  width: 13px; height: 13px; flex: none;
+  background: currentColor;
+  clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
+}
+
+.is-new-year .hero { isolation: isolate; }
+.is-new-year.is-loaded .logo__row .logo__tri-fill {
+  fill: var(--holiday-red);
+  animation: triangle-color 1.55s var(--ease-out) 1.45s both;
+}
+.is-new-year.is-loaded .logo__tri {
+  filter: drop-shadow(0 0 5px #c31e3477);
+  animation: triangle-ignite 1.55s var(--ease-out) 1.45s both;
+}
+.hero__title .logo__row .logo__tri-glint {
+  fill: #fff1ef;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.is-new-year.is-loaded .logo__tri-glint { animation: triangle-glint 1.1s ease-out 1.62s both; }
+@keyframes triangle-color {
+  from { fill: var(--logo); }
+  27% { fill: #ff6374; }
+  to { fill: var(--holiday-red); }
+}
+@keyframes triangle-ignite {
+  from { filter: drop-shadow(0 0 0 #c31e3400); }
+  27% { filter: drop-shadow(0 0 7px #ff293e) drop-shadow(0 0 19px #ff293ed9); }
+  to { filter: drop-shadow(0 0 5px #c31e3477); }
+}
+@keyframes triangle-glint {
+  0% { opacity: 0; transform: scale(.1); }
+  24% { opacity: 1; transform: scale(1.35); }
+  100% { opacity: 0; transform: scale(.55); }
+}
+.hero__holiday-show {
+  display: inline-flex; align-items: baseline; gap: 8px;
+  margin-top: 13px;
+  color: var(--holiday-red);
+  font-size: 14px; font-weight: 500;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+
+.hero__tree {
+  position: relative;
+  width: 54px; height: 70px; flex: none;
+  margin-left: auto;
+  color: var(--logo);
+  opacity: .62;
+  background: linear-gradient(currentColor, currentColor) center bottom / 1px 12px no-repeat;
+}
+.hero__tree span {
+  position: absolute; left: 50%;
+  border-top: 1px solid; border-left: 1px solid;
+  transform: translateX(-50%) rotate(45deg);
+}
+.is-new-year.is-loaded .hero__tree span {
+  animation: tree-tier-in .7s var(--ease-out) both;
+}
+.is-new-year.is-loaded .hero__tree span:nth-child(2) { animation-delay: .13s; }
+.is-new-year.is-loaded .hero__tree span:nth-child(3) { animation-delay: .26s; }
+@keyframes tree-tier-in {
+  from { opacity: 0; transform: translate(-50%, -6px) rotate(45deg); }
+}
+.hero__tree span:nth-child(1) { top: 10px; width: 22px; height: 22px; }
+.hero__tree span:nth-child(2) { top: 24px; width: 29px; height: 29px; }
+.hero__tree span:nth-child(3) { top: 37px; width: 36px; height: 36px; }
+@media (max-width: 520px) {
+  .is-new-year .hero__bottom { gap: 16px; }
+  .hero__tree { transform: scale(.82); transform-origin: bottom right; }
+}
+
+.hero__snow {
+  position: absolute; inset: 0; z-index: -1;
+  overflow: hidden; pointer-events: none; container-type: size;
+}
+.hero__snow-toggle {
+  padding: 6px 0;
+  margin-left: 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 400 12px var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.hero__snow span {
+  position: absolute; top: -26px; left: var(--x);
+  width: var(--size); aspect-ratio: 1;
+  background: var(--logo);
+  mask: url("assets/snowflake.svg") center / contain no-repeat;
+  --drift: 16px;
+  --turn: 95deg;
+  animation: hero-snow var(--duration) var(--delay) linear infinite;
+}
+.hero__snow span:nth-child(even) {
+  --drift: -13px;
+  --turn: -110deg;
+}
+@keyframes hero-snow {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  12%, 85% { opacity: .42; }
+  100% {
+    opacity: 0;
+    transform: translate(var(--drift), calc(100vh + 26px)) rotate(var(--turn));
+    transform: translate(var(--drift), calc(100cqh + 26px)) rotate(var(--turn));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__snow, .hero__snow-toggle { display: none; }
+}
 
 /* ——— Бегущая строка ——— */
 .marquee {
@@ -350,6 +523,39 @@ body.is-loaded .hero__title .tri-mask { stroke-dashoffset: 0; }
 .detail__head.has-poster { grid-template-columns: 1.4fr 1fr; }
 .detail__intro { min-width: 0; }
 .detail__eyebrow { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+.detail__head--new-year { position: relative; isolation: isolate; }
+.detail__head--new-year .detail__eyebrow {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--holiday-red); font-weight: 500;
+}
+.detail__head--new-year .detail__eyebrow::before {
+  content: "";
+  width: 12px; height: 12px; flex: none;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%, 50% 0, 50% 31%, 21% 87%, 79% 87%, 50% 31%);
+}
+.detail__fireworks {
+  position: absolute; z-index: -1;
+  inset: -40px 0 auto; height: min(420px, 62vh);
+  overflow: hidden; pointer-events: none;
+}
+.detail__fireworks span {
+  position: absolute;
+  width: clamp(90px, 24vw, 290px); aspect-ratio: 1;
+  color: var(--holiday-red);
+  background: repeating-conic-gradient(from 8deg, currentColor 0 1.6deg, transparent 1.6deg 24deg);
+  mask-image: radial-gradient(circle, transparent 27%, #000 30% 43%, transparent 46% 50%, #000 52% 57%, transparent 60%);
+  opacity: 0;
+  animation: show-firework 1.65s var(--ease-out) both;
+}
+.detail__fireworks span:nth-child(1) { top: -10%; left: 27%; animation-delay: .1s; }
+.detail__fireworks span:nth-child(2) { top: 24%; left: 2%; color: var(--logo); animation-delay: .37s; }
+.detail__fireworks span:nth-child(3) { top: 8%; left: 63%; animation-delay: .62s; }
+@keyframes show-firework {
+  0% { opacity: 0; transform: scale(.18) rotate(-10deg); }
+  25% { opacity: .55; }
+  100% { opacity: 0; transform: scale(1.12) rotate(8deg); }
+}
 .detail__title {
   font-family: var(--display); font-weight: 200; text-transform: uppercase;
   font-size: clamp(48px, 8vw, 128px); line-height: .98; letter-spacing: .06em;

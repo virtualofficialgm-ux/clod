@@ -4,6 +4,24 @@
 
   const page = body.dataset.page || 'home';
 
+  const greeting = document.querySelector('.hero__greeting');
+  if (greeting) {
+    const [day, month] = new Intl.DateTimeFormat('ru-RU', {
+      timeZone: 'Europe/Moscow', day: 'numeric', month: 'numeric'
+    }).format(new Date()).split('.').map(Number);
+    const inSeason = month === 12 || (month === 1 && day <= 14);
+    body.classList.toggle('is-new-year', inSeason);
+    greeting.hidden = !inSeason;
+    document.querySelector('.hero__tree').hidden = !inSeason;
+    const snow = document.querySelector('.hero__snow');
+    const snowToggle = greeting.querySelector('.hero__snow-toggle');
+    snow.hidden = snowToggle.hidden = !inSeason;
+    snowToggle.addEventListener('click', () => {
+      snow.hidden = !snow.hidden;
+      snowToggle.textContent = snow.hidden ? 'Включить снег' : 'Остановить снег';
+    });
+  }
+
   // Прелоадер (есть только на главной)
   const finishLoading = () => {
     body.classList.add('is-loaded');
@@ -125,6 +143,10 @@
       .map(sh => ({ sh, dates: upcoming((sh.dates || []).map(d => ({ ...d, title: sh.title }))) }))
       .filter(r => r.dates.length)
       .sort((a, b) => when(a.dates[0]) - when(b.dates[0]));
+    const holidayLink = document.querySelector('.hero__holiday-show');
+    if (holidayLink) {
+      holidayLink.hidden = !repertoire.some(({ sh }) => showUrl(sh.title) === holidayLink.getAttribute('href'));
+    }
     document.getElementById('events').innerHTML = repertoire.length ? repertoire.map(({ sh, dates }) => {
       const next = dates[0];
       const d = next.date ? parseDate(next.date) : null;
@@ -194,15 +216,19 @@
     const dates = upcoming(allDates(shows).filter(e => slugify(e.title) === id));
     if (!show && !dates.length) return notFound(root, 'Спектакль не найден', 'index.html#afisha');
     const sh = show || { title: dates[0].title };
+    const isNewYearShow = id === 'novogodnie-plutni-skapena';
     document.title = `${sh.title} — Театр новых возможностей`;
     const first = dates[0] || {};
+    const category = first.category || (isNewYearShow ? 'Новогодний показ' : '');
     const meta = [sh.genre, sh.author, sh.age || first.age, sh.duration || first.duration].filter(Boolean);
 
     root.innerHTML = `
       <a href="index.html#afisha" class="detail__back reveal">← Афиша</a>
-      <header class="detail__head${sh.poster ? ' has-poster' : ''}">
+      <header class="detail__head${sh.poster ? ' has-poster' : ''}${isNewYearShow ? ' detail__head--new-year' : ''}">
+        ${isNewYearShow && !reduced ? `
+        <div class="detail__fireworks" aria-hidden="true"><span></span><span></span><span></span></div>` : ''}
         <div class="detail__intro">
-          ${first.category ? `<p class="detail__eyebrow reveal">${esc(first.category)}</p>` : ''}
+          ${category ? `<p class="detail__eyebrow reveal">${esc(category)}</p>` : ''}
           <h1 class="detail__title reveal">${esc(sh.title)}</h1>
           ${meta.length ? `<p class="detail__meta reveal">${meta.map(esc).join(' · ')}</p>` : ''}
           ${sh.description ? `<div class="detail__text reveal">${paragraphs(sh.description)}</div>` : ''}
