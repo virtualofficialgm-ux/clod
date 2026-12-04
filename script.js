@@ -3,13 +3,13 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const page = body.dataset.page || 'home';
+  const [day, month] = new Intl.DateTimeFormat('ru-RU', {
+    timeZone: 'Europe/Moscow', day: 'numeric', month: 'numeric'
+  }).format(new Date()).split('.').map(Number);
+  const inSeason = month === 12 || (month === 1 && day <= 14);
 
   const greeting = document.querySelector('.hero__greeting');
   if (greeting) {
-    const [day, month] = new Intl.DateTimeFormat('ru-RU', {
-      timeZone: 'Europe/Moscow', day: 'numeric', month: 'numeric'
-    }).format(new Date()).split('.').map(Number);
-    const inSeason = month === 12 || (month === 1 && day <= 14);
     body.classList.toggle('is-new-year', inSeason);
     greeting.hidden = !inSeason;
     document.querySelector('.hero__tree').hidden = !inSeason;
@@ -259,8 +259,11 @@
       ${(sh.cast || []).length ? `
       <section class="detail__block reveal">
         <h2 class="detail__h">В ролях</h2>
-        ${sh.cast.some(a => a.photo) ? `<ul class="cast">${sh.cast.filter(a => a.photo).map(a => `<li class="cast__item">
-            <div class="cast__photo"><img src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy"></div>
+        ${sh.cast.some(a => a.photo) ? `<ul class="cast${inSeason ? ' cast--holiday' : ''}">${sh.cast.filter(a => a.photo).map(a => `<li class="cast__item">
+            <div class="cast__portrait">
+              <div class="cast__photo"><img src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy"></div>
+              ${inSeason ? '<span class="cast__hat" aria-hidden="true"></span>' : ''}
+            </div>
             <p class="cast__name">${esc(a.name)}</p>
             ${a.role ? `<p class="cast__role">${esc(a.role)}</p>` : ''}
           </li>`).join('')}</ul>` : ''}
