@@ -290,7 +290,7 @@
         ${sh.cast.some(a => a.photo) ? `<ul class="cast${inSeason ? ' cast--holiday' : ''}">${sh.cast.filter(a => a.photo).map(a => `<li class="cast__item">
             <div class="cast__portrait">
               <div class="cast__photo"><img src="${esc(a.photo)}" alt="${esc(a.name)}" loading="lazy"></div>
-              ${inSeason ? '<span class="cast__hat" aria-hidden="true"></span><span class="cast__beard" aria-hidden="true"></span>' : ''}
+              ${inSeason ? '<span class="cast__hat" aria-hidden="true"></span>' : ''}
             </div>
             <p class="cast__name">${esc(a.name)}</p>
             ${a.role ? `<p class="cast__role">${esc(a.role)}</p>` : ''}
