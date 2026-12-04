@@ -13,12 +13,40 @@
     body.classList.toggle('is-new-year', inSeason);
     greeting.hidden = !inSeason;
     document.querySelector('.hero__tree').hidden = !inSeason;
-    const snow = document.querySelector('.hero__snow');
-    const snowToggle = greeting.querySelector('.hero__snow-toggle');
-    snow.hidden = snowToggle.hidden = !inSeason;
+  }
+
+  if (inSeason) {
+    const snow = document.createElement('div');
+    snow.className = 'site-snow';
+    snow.setAttribute('aria-hidden', 'true');
+    const flakes = [
+      [5, 19, 18, 5], [13, 12, 14, 11], [21, 24, 21, 15], [29, 15, 16, 3],
+      [37, 18, 19, 10], [45, 12, 15, 6], [54, 23, 22, 17], [62, 14, 17, 4],
+      [71, 19, 20, 12], [79, 13, 15, 8], [87, 22, 21, 6], [94, 15, 17, 13]
+    ];
+    snow.innerHTML = flakes.map(([x, size, duration, delay]) =>
+      `<span style="--x: ${x}%; --size: ${size}px; --duration: ${duration}s; --delay: -${delay}s"></span>`
+    ).join('');
+    body.append(snow);
+
+    const snowToggle = document.querySelector('.snow-toggle') || document.createElement('button');
+    if (!snowToggle.isConnected) {
+      snowToggle.type = 'button';
+      snowToggle.className = 'snow-toggle snow-toggle--floating';
+      body.append(snowToggle);
+    }
+    snowToggle.hidden = false;
+    const updateSnow = disabled => {
+      snow.hidden = disabled;
+      snowToggle.textContent = disabled ? 'Включить снег' : 'Остановить снег';
+    };
+    const storageKey = 'clod-snow-disabled';
+    let disabled = false;
+    try { disabled = localStorage.getItem(storageKey) === 'true'; } catch { /* Хранилище отключено. */ }
+    updateSnow(disabled);
     snowToggle.addEventListener('click', () => {
-      snow.hidden = !snow.hidden;
-      snowToggle.textContent = snow.hidden ? 'Включить снег' : 'Остановить снег';
+      updateSnow(!snow.hidden);
+      try { localStorage.setItem(storageKey, String(snow.hidden)); } catch { /* Хранилище отключено. */ }
     });
   }
 

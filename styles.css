@@ -284,11 +284,11 @@ body.is-new-year {
   .hero__tree { transform: scale(.82); transform-origin: bottom right; }
 }
 
-.hero__snow {
-  position: absolute; inset: 0; z-index: -1;
+.site-snow {
+  position: fixed; inset: 0; z-index: 4;
   overflow: hidden; pointer-events: none; container-type: size;
 }
-.hero__snow-toggle {
+.snow-toggle {
   padding: 6px 0;
   margin-left: 6px;
   border: 0;
@@ -299,7 +299,15 @@ body.is-new-year {
   text-underline-offset: 3px;
   cursor: pointer;
 }
-.hero__snow span {
+.snow-toggle--floating {
+  position: fixed; z-index: 6;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  padding: 8px 11px;
+  border: 1px solid var(--line); border-radius: 20px;
+  background: var(--bg);
+}
+.site-snow span {
   position: absolute; top: -26px; left: var(--x);
   width: var(--size); aspect-ratio: 1;
   background: var(--logo);
@@ -308,13 +316,13 @@ body.is-new-year {
   --turn: 95deg;
   animation: hero-snow var(--duration) var(--delay) linear infinite;
 }
-.hero__snow span:nth-child(even) {
+.site-snow span:nth-child(even) {
   --drift: -13px;
   --turn: -110deg;
 }
 @keyframes hero-snow {
   0% { opacity: 0; transform: translate(0, 0) rotate(0); }
-  12%, 85% { opacity: .42; }
+  12%, 85% { opacity: .32; }
   100% {
     opacity: 0;
     transform: translate(var(--drift), calc(100vh + 26px)) rotate(var(--turn));
@@ -322,7 +330,7 @@ body.is-new-year {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero__snow, .hero__snow-toggle { display: none; }
+  .site-snow, .snow-toggle { display: none; }
 }
 
 /* ——— Бегущая строка ——— */
