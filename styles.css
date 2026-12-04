@@ -601,41 +601,69 @@ body.is-new-year {
 .cast__photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: filter .8s var(--ease-out), transform 1.2s var(--ease-out); }
 .cast__item:hover .cast__photo img { filter: none; transform: scale(1.03); }
 .cast__photo span { font-size: 40px; color: var(--muted); }
-.cast--holiday { padding-top: clamp(18px, 2.5vw, 36px); }
+.cast.cast--holiday { row-gap: clamp(44px, 5vw, 76px); padding-top: clamp(25px, 4vw, 58px); }
 .cast__portrait { position: relative; }
-.cast__hat {
+.cast__hat, .cast__beard {
   position: absolute; z-index: 1;
-  left: var(--hat-x, 50%); top: var(--hat-y, 21%);
-  width: var(--hat-width, 58%); aspect-ratio: 1.45;
-  transform: translate(-50%, -91%) rotate(var(--hat-tilt, -8deg));
   pointer-events: none;
+  background: center / contain no-repeat;
+}
+.cast__hat {
+  left: var(--hat-x, 50%); top: var(--hat-y, 20%);
+  width: var(--hat-width, 54%); aspect-ratio: var(--hat-ratio);
+  --hat-ratio: 1.5;
+  transform-origin: center bottom;
+  transform: translate(-50%, -100%) rotate(var(--hat-tilt, 0deg));
+  background-image: url("assets/cast-santa-hat.webp");
+  filter: drop-shadow(0 2px 2px #1c1c1c55);
+}
+.cast__beard {
+  display: var(--beard-display, none);
+  left: var(--beard-x); top: var(--beard-y);
+  width: var(--beard-width); aspect-ratio: var(--beard-ratio);
+  --beard-ratio: .92;
+  transform-origin: center top;
+  transform: translateX(-50%) rotate(var(--beard-tilt, 0deg));
+  background-image: url("assets/cast-santa-beard.webp");
   filter: drop-shadow(0 2px 2px #1c1c1c35);
 }
-.cast__hat::before, .cast__hat::after {
-  content: "";
-  position: absolute;
+.cast__portrait:has(img:is([src$="фото_1_чб.jpg"], [src$="фото_2_чб.jpg"], [src$="фото_3_чб.jpg"], [src$="фото_5_чб.jpg"], [src$="фото_6_чб.jpg"], [src$="фото_7_чб.jpg"], [src$="img_8307.jpg"])) {
+  --beard-display: block;
 }
-.cast__hat::before {
-  inset: 3% 6% 10% 12%;
-  background: linear-gradient(125deg, #ed5365, var(--holiday-red) 55%, #8d1429);
-  clip-path: polygon(0 100%, 9% 67%, 26% 30%, 43% 8%, 59% 0, 76% 7%, 90% 23%, 100% 53%, 80% 47%, 96% 96%);
+.cast__portrait:has(img[src$="фото_1_чб.jpg"]) {
+  --hat-x: 37%; --hat-y: 22%; --hat-width: 47%; --hat-tilt: -7deg;
+  --beard-x: 32%; --beard-y: 32%; --beard-width: 38%; --beard-tilt: -8deg;
 }
-.cast__hat::after {
-  inset: 0;
-  background:
-    radial-gradient(circle closest-side, #fff 58%, #e8dfd8 92%, transparent 100%) right top 36% / 26% 37% no-repeat,
-    linear-gradient(#fff 25%, #f6f1ee 60%, #e2d9d4) center bottom / 92% 23% no-repeat;
-  border-radius: 0 0 18% 18%;
+.cast__portrait:has(img[src$="фото_2_чб.jpg"]) {
+  --hat-x: 56%; --hat-y: 17%; --hat-width: 54%; --hat-tilt: -5deg;
+  --beard-x: 48%; --beard-y: 36%; --beard-width: 39%;
 }
-.cast__portrait:has(img[src$="фото_1_чб.jpg"]) { --hat-x: 33%; --hat-y: 22%; --hat-width: 46%; }
-.cast__portrait:has(img[src$="фото_2_чб.jpg"]) { --hat-x: 52%; --hat-y: 19%; --hat-width: 52%; }
-.cast__portrait:has(img[src$="фото_3_чб.jpg"]) { --hat-x: 55%; --hat-y: 23%; --hat-width: 68%; }
-.cast__portrait:has(img[src$="фото_4_чб.jpg"]) { --hat-x: 45%; --hat-y: 22%; --hat-width: 59%; }
-.cast__portrait:has(img[src$="фото_5_чб.jpg"]) { --hat-x: 44%; --hat-y: 19%; --hat-width: 54%; }
-.cast__portrait:has(img[src$="фото_6_чб.jpg"]) { --hat-x: 49%; --hat-y: 14%; --hat-width: 55%; }
-.cast__portrait:has(img[src$="фото_7_чб.jpg"]) { --hat-x: 50%; --hat-y: 28%; --hat-width: 61%; }
-.cast__portrait:has(img[src$="фото_8_чб.jpg"]) { --hat-x: 54%; --hat-y: 23%; --hat-width: 50%; --hat-tilt: 13deg; }
-.cast__portrait:has(img[src$="img_8307.jpg"]) { --hat-x: 48%; --hat-y: 29%; --hat-width: 43%; }
+.cast__portrait:has(img[src$="фото_3_чб.jpg"]) {
+  --hat-x: 59%; --hat-y: 20%; --hat-width: 69%;
+  --beard-x: 53%; --beard-y: 43%; --beard-width: 47%;
+}
+.cast__portrait:has(img[src$="фото_4_чб.jpg"]) {
+  --hat-x: 50%; --hat-y: 23%; --hat-width: 63%; --hat-tilt: 4deg;
+}
+.cast__portrait:has(img[src$="фото_5_чб.jpg"]) {
+  --hat-x: 49%; --hat-y: 19%; --hat-width: 59%; --hat-tilt: 3deg;
+  --beard-x: 42%; --beard-y: 35%; --beard-width: 43%; --beard-tilt: 6deg;
+}
+.cast__portrait:has(img[src$="фото_6_чб.jpg"]) {
+  --hat-x: 53%; --hat-y: 15%; --hat-width: 58%;
+  --beard-x: 50%; --beard-y: 40%; --beard-width: 47%;
+}
+.cast__portrait:has(img[src$="фото_7_чб.jpg"]) {
+  --hat-x: 54%; --hat-y: 24%; --hat-width: 64%; --hat-tilt: 4deg;
+  --beard-x: 48%; --beard-y: 46%; --beard-width: 44%;
+}
+.cast__portrait:has(img[src$="фото_8_чб.jpg"]) {
+  --hat-x: 60%; --hat-y: 24%; --hat-width: 53%; --hat-tilt: 13deg;
+}
+.cast__portrait:has(img[src$="img_8307.jpg"]) {
+  --hat-x: 52%; --hat-y: 28%; --hat-width: 46%;
+  --beard-x: 48%; --beard-y: 42%; --beard-width: 36%;
+}
 .cast__name { font-family: var(--display); font-weight: 300; text-transform: uppercase; font-size: 22px; letter-spacing: .06em; line-height: 1.2; }
 .cast__role { color: var(--muted); font-size: 14px; margin-top: 4px; }
 
